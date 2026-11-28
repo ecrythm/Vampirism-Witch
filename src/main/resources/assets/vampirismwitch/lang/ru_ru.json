@@ -25,5 +25,9 @@
   "skill.vampirismwitch.potion_resistance": "Сопротивление зельям",
   "skill.vampirismwitch.potion_resistance.desc": "Автоматически снимает отрицательные эффекты зелий, сохраняя положительные.",
   "gui.vampirismwitch.skills.skill_points.witch": "Очки навыков: %s",
-  "gui.vampirismwitch.skills.skill_points.witch.single": "Очки навыков: %s"
+  "gui.vampirismwitch.skills.skill_points.witch.single": "Очки навыков: %s",
+  "action.vampirismwitch.potion_buff": "Potion Buff",
+  "action.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
+  "skill.vampirismwitch.potion_buff": "Potion Buff",
+  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute"
 }
