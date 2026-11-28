@@ -37,7 +37,7 @@ jobs:
           fi
       - name: Check every Witch level 1 through 14
         run: |
-          java src/test/java/com/vampirismwitch/faction/WitchPointScheduleCheck.java
+          java checks/WitchPointScheduleCheck.java
           jar tf build/libs/vampirismwitch-0.5.6.jar | grep -F 'WitchCommands.class'
       - name: Upload test JAR
         uses: actions/upload-artifact@v4
