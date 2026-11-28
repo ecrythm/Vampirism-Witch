@@ -1,4 +1,4 @@
-# Vampirism: Witch 0.5.9
+# Vampirism: Witch 0.5.10
 
 Minecraft 26.1.2 / NeoForge / FactionAPI beta.2.
 
@@ -25,7 +25,7 @@ The Witch point provider reads the current faction level directly. The free Beco
 
 ## Testing and installation
 
-Download the artifact **Vampirism-Witch-0.5.9** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
+Download the artifact **Vampirism-Witch-0.5.10** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
 
 On a fresh Witch at level 2, the expected available balance is 1 before purchasing Potion Resistance and 0 afterward. `/witchpoints` reports the installed version, level, earned budget, actual runtime skill costs, saved unlock state, and FactionAPI balance. Existing purchased skills are preserved. At level 14 the expected budget is 23, 22 after Potion Resistance, or 21 after both paid skills.
 
@@ -35,5 +35,7 @@ The automated progression check validates the budget; an in-game test is still n
 
 Costs 1 skill point, unlocked after Potion Resistance. Activate through the FactionAPI action menu. Grants one of 11 equally likely effect/level combinations for 60 seconds. Cooldown: 180 seconds from activation. Strength, Speed, Regeneration and Resistance I–II; Absorption I–III. Existing point progression is unchanged.
 
-### 0.5.9
+### 0.5.10
 Replaced the Potion Buff icon with the original player-created Piskel artwork, preserving colors, transparent background and positioning. No gameplay changes.
+
+Potion Buff icon: original Piskel pixel art enlarged to 30×26 within a centered 32×32 transparent texture, without interpolation. No gameplay changes.
