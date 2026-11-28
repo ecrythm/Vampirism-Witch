@@ -39,6 +39,14 @@ public final class WitchSkills {
                         @Override public int getSkillPointCost() { return 1; }
                     });
 
+    public static final DeferredSkill<IWitchPlayer, ISkill<IWitchPlayer>> POTION_BUFF =
+            SKILLS.registerSkill("potion_buff", properties ->
+                    new Skill<IWitchPlayer>(properties.cost(1).withDescription()
+                            .actionSkill(WitchActions.POTION_BUFF)
+                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)) {
+                        @Override public int getSkillPointCost() { return 1; }
+                    });
+
     public static void register(IEventBus modBus) {
         SKILLS.register(modBus);
     }
