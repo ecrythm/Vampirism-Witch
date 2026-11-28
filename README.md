@@ -1,18 +1,32 @@
-# Vampirism: Witch 0.5.6
+# Vampirism: Witch 0.5.7
 
-## Witch points verification and diagnostic
+Minecraft 26.1.2 / NeoForge / FactionAPI beta.2.
 
-No artificial extra point was added. The budget is level 1 = 0; levels 2-4 = +1 per level; levels 5-14 = +2 per level (23 earned at level 14).
+## Skill points
 
-The new in-game command `/witchpoints` tells the player:
+The Witch point provider reads the current faction level directly. The free Becoming a Witch root explicitly returns a runtime cost of zero; Potion Resistance explicitly costs one point. No extra points are granted to compensate for purchases. The level 5 reward is restored to +2.
 
-- current Witch faction level,
-- total points earned from the progression formula,
-- whether Potion Resistance is currently **unlocked** (including purchases saved from older mod versions),
-- whether the free Becoming a Witch skill is active,
-- how many points FactionAPI currently reports as **available**, and
-- what that available number should be after only Potion Resistance spending.
+| Level | Gain | Total before purchases |
+|---|---:|---:|
+| 1 | 0 | 0 |
+| 2 | 1 | 1 |
+| 3 | 1 | 2 |
+| 4 | 1 | 3 |
+| 5 | 2 | 5 |
+| 6 | 2 | 7 |
+| 7 | 2 | 9 |
+| 8 | 2 | 11 |
+| 9 | 2 | 13 |
+| 10 | 2 | 15 |
+| 11 | 2 | 17 |
+| 12 | 2 | 19 |
+| 13 | 2 | 21 |
+| 14 | 2 | 23 |
 
-If a player sees 22 at Witch level 14, run `/witchpoints` and inspect whether Potion Resistance is UNLOCKED. This directly distinguishes 23 earned / 1 spent from an actual point provider bug.
+## Testing and installation
 
-An automatic all-14-level check runs in GitHub Actions. Compile verification cannot validate saved game data or actual mod behavior in Minecraft.
+Download the artifact **Vampirism-Witch-0.5.7** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
+
+On a fresh Witch at level 2, the expected available balance is 1 before purchasing Potion Resistance and 0 afterward. `/witchpoints` reports the installed version, level, earned budget, actual runtime skill costs, saved unlock state, and FactionAPI balance. Existing purchased skills are preserved. At level 14 the expected budget is 23, or 22 after Potion Resistance.
+
+The automated progression check validates the budget; an in-game test is still needed to establish whether the reported level-2 issue is resolved.
