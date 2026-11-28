@@ -63,7 +63,7 @@ public final class WitchCommands {
                 .findFirst();
         int available = witchTree.map(skills::getLeftSkillPoints).orElse(-1);
         source.sendSuccess(() -> Component.literal(
-                "Witch 0.5.8 | level=" + level + " | earned=" + total
+                "Witch 0.5.9 | level=" + level + " | earned=" + total
                 + " | Potion Resistance=" + (resistance ? "UNLOCKED (cost 1)" : "LOCKED")
                 + " | Becoming a Witch=" + (root ? "UNLOCKED (cost 0)" : "LOCKED")
                 + " | root runtime cost=" + WitchSkills.CAULDRON_MASTERY.value().getSkillPointCost()
