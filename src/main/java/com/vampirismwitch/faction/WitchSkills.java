@@ -26,14 +26,18 @@ public final class WitchSkills {
     // Root skill, cost zero: granted automatically by FactionAPI on joining Witch.
     public static final DeferredSkill<IWitchPlayer, ISkill<IWitchPlayer>> CAULDRON_MASTERY =
             SKILLS.registerSkill("cauldron_mastery", properties ->
-                    new Skill<>(properties.cost(0).withDescription()
-                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)));
+                    new Skill<IWitchPlayer>(properties.cost(0).withDescription()
+                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)) {
+                        @Override public int getSkillPointCost() { return 0; }
+                    });
 
     // Purchasable skill available after the free Becoming a Witch root.
     public static final DeferredSkill<IWitchPlayer, ISkill<IWitchPlayer>> POTION_RESISTANCE =
             SKILLS.registerSkill("potion_resistance", properties ->
-                    new Skill<>(properties.cost(1).withDescription()
-                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)));
+                    new Skill<IWitchPlayer>(properties.cost(1).withDescription()
+                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)) {
+                        @Override public int getSkillPointCost() { return 1; }
+                    });
 
     public static void register(IEventBus modBus) {
         SKILLS.register(modBus);
