@@ -1,5 +1,3 @@
-package com.vampirismwitch.faction;
-
 /**
  * Standalone executable progression assertion. Intentionally no Minecraft dependency.
  * Run from GitHub Actions with Java 25 on every push.
