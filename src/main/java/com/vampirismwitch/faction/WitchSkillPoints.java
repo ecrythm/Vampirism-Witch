@@ -31,7 +31,7 @@ public final class WitchSkillPoints {
                         : 0);
     }
 
-    private static int pointBudget(int level) {
+    public static int pointBudget(int level) {
         if (level <= 1) return 0;
         if (level <= 4) return level - 1;
         return 3 + (level - 4) * 2;

@@ -24,20 +24,24 @@ jobs:
         run: gradle clean build --stacktrace
       - name: Verify compiled Witch classes
         run: |
-          jar tf build/libs/vampirismwitch-0.5.5.jar | grep 'WitchCauldronBlock.class'
-          jar tf build/libs/vampirismwitch-0.5.5.jar | grep 'WitchSkillPoints.class'
-          jar tf build/libs/vampirismwitch-0.5.5.jar | grep 'WitchPotionResistance.class'
+          jar tf build/libs/vampirismwitch-0.5.6.jar | grep 'WitchCauldronBlock.class'
+          jar tf build/libs/vampirismwitch-0.5.6.jar | grep 'WitchSkillPoints.class'
+          jar tf build/libs/vampirismwitch-0.5.6.jar | grep 'WitchPotionResistance.class'
       - name: Verify independent skill point budget
         run: |
-          unzip -p build/libs/vampirismwitch-0.5.5.jar data/vampirismwitch/factionapi/skill_tree/witch/level.json | grep -F '"skill_point_tag": "vampirismwitch:witch"'
-          unzip -p build/libs/vampirismwitch-0.5.5.jar data/vampirismwitch/tags/factionapi/skill_tree/witch.json | grep -F 'vampirismwitch:witch/level'
-          if jar tf build/libs/vampirismwitch-0.5.5.jar | grep -q 'data/factionapi/tags/factionapi/skill_tree/type/level.json'; then
+          unzip -p build/libs/vampirismwitch-0.5.6.jar data/vampirismwitch/factionapi/skill_tree/witch/level.json | grep -F '"skill_point_tag": "vampirismwitch:witch"'
+          unzip -p build/libs/vampirismwitch-0.5.6.jar data/vampirismwitch/tags/factionapi/skill_tree/witch.json | grep -F 'vampirismwitch:witch/level'
+          if jar tf build/libs/vampirismwitch-0.5.6.jar | grep -q 'data/factionapi/tags/factionapi/skill_tree/type/level.json'; then
             echo "ERROR: Witch is still registered in the FactionAPI default leveling tag"
             exit 1
           fi
+      - name: Check every Witch level 1 through 14
+        run: |
+          java src/test/java/com/vampirismwitch/faction/WitchPointScheduleCheck.java
+          jar tf build/libs/vampirismwitch-0.5.6.jar | grep -F 'WitchCommands.class'
       - name: Upload test JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Vampirism-Witch-0.5.5
-          path: build/libs/vampirismwitch-0.5.5.jar
+          name: Vampirism-Witch-0.5.6
+          path: build/libs/vampirismwitch-0.5.6.jar
           if-no-files-found: error

@@ -3,6 +3,9 @@ package com.vampirismwitch.commands;
 import com.vampirismwitch.VampirismWitch;
 import com.vampirismwitch.faction.WitchAttachments;
 import com.vampirismwitch.faction.WitchFactions;
+import com.vampirismwitch.faction.WitchSkillPoints;
+import com.vampirismwitch.faction.WitchPlayer;
+import com.vampirismwitch.faction.WitchSkills;
 import de.teamlapen.faction.api.factions.level.FactionUpdate;
 import de.teamlapen.faction.common.factions.FactionPlayerHandler;
 import net.minecraft.commands.CommandSourceStack;
@@ -36,7 +39,35 @@ public final class WitchCommands {
                                                 .then(Commands.argument("players", EntityArgument.players())
                                                         .executes(ctx -> grantArchmage(ctx.getSource(),
                                                                 EntityArgument.getPlayers(ctx, "players")))))))));
-        VampirismWitch.LOGGER.info("Registered /factions faction set vampirismwitch:witch archmage [players]");
+        event.getDispatcher().register(Commands.literal("witchpoints")
+                .executes(ctx -> diagnosePoints(ctx.getSource(), ctx.getSource().getPlayerOrException())));
+        VampirismWitch.LOGGER.info("Registered /witchpoints and Witch Archmage command");
+    }
+
+    /** Shows the real saved purchase state and the FactionAPI balance in-game. */
+    private static int diagnosePoints(CommandSourceStack source, ServerPlayer player) {
+        var handler = FactionPlayerHandler.get(player);
+        if (!handler.isInFaction(WitchFactions.WITCH)) {
+            source.sendFailure(Component.literal("You must be a Witch to use /witchpoints"));
+            return 0;
+        }
+        int level = handler.getCurrentLevel(WitchFactions.WITCH);
+        int total = WitchSkillPoints.pointBudget(level);
+        var skills = WitchPlayer.get(player).getSkillHandler();
+        boolean root = skills.isSkillEnabled(WitchSkills.CAULDRON_MASTERY);
+        boolean resistance = skills.isSkillEnabled(WitchSkills.POTION_RESISTANCE);
+        var witchTree = skills.unlockedSkillTrees().stream()
+                .filter(tree -> tree.unwrapKey().map(key ->
+                        key.identifier().toString().equals("vampirismwitch:witch/level")).orElse(false))
+                .findFirst();
+        int available = witchTree.map(skills::getLeftSkillPoints).orElse(-1);
+        source.sendSuccess(() -> Component.literal(
+                "Witch points | level=" + level + " | earned=" + total
+                + " | Potion Resistance=" + (resistance ? "UNLOCKED (cost 1)" : "LOCKED")
+                + " | Becoming a Witch=" + (root ? "UNLOCKED (cost 0)" : "LOCKED")
+                + " | FactionAPI available=" + available
+                + " | expected available=" + (total - (resistance ? 1 : 0))), false);
+        return 1;
     }
 
     private static int grantArchmage(CommandSourceStack source, Collection<ServerPlayer> players) {
