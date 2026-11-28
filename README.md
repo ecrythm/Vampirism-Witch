@@ -1,20 +1,13 @@
-# Vampirism: Witch 0.5.4
+# Vampirism: Witch v0.5.5
 
-Minecraft 26.1.2 / NeoForge / FactionAPI
+## Isolated skill point budget
 
-## Skill point fix
+The FactionAPI server config was contributing two standard skill points per level, not one. At level 14 this meant 26 standard points plus 10 Witch bonus points, or 35 remaining after purchasing Potion Resistance.
 
-**Root cause:** the Witch skill tree was missing from the `factionapi:type/level` data tag. The stock FactionAPI leveling provider only rewards skill points for trees that belong to `factionapi:default`, which includes `factionapi:type/level`. As a result the Witch custom bonus provider gave exactly 10 points at level 14, while the normal 13 points were absent.
+The Witch skill tree now uses the independent `vampirismwitch:witch` skill-point tag and is **not registered** in `factionapi:type/level`. Only our point provider contributes to it. The skill handler still subtracts purchased skill costs within the same custom tag.
 
-The Witch level tree is now explicitly added to `data/factionapi/tags/factionapi/skill_tree/type/level.json` with `replace: false` so other factions' trees remain intact.
+Budget by level: level 1: 0, level 2: 1, level 3: 2, level 4: 3, level 5: 5, level 6: 7, level 14: 23.
 
-- Level 1: 0 total points
-- Levels 2/3/4: 1/2/3 total points
-- Level 5: 5 total points
-- Level 14: 23 total points (13 normal + 10 Witch bonuses)
+If Potion Resistance (cost 1) is purchased, level 14 has 22 remaining points. Vampire/Hunter skill-point settings are unaffected.
 
-Purchasing Potion Resistance costs 1 point. The displayed balance subtracts purchased skills.
-
-## Installation and verification
-
-Use the JAR from GitHub Actions under **Vampirism-Witch-0.5.4**. Remove previous versions from the mods directory. Install on both client and server if using LAN. Level 14 with Potion Resistance already purchased should show 22 remaining points. Level 2 before buying it should show 1 point.
+Install the latest GitHub Actions artifact `Vampirism-Witch-0.5.5`, removing the old JAR first.

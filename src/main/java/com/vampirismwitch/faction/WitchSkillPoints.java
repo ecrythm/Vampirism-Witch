@@ -10,11 +10,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * FactionAPI's built-in LEVELING provider already grants one point per level
- * starting at level 2, for trees with the default skill point tag.
- * Add just one bonus per level starting at level 5 for the Witch tree.
- *
- * Total at level L: (L-1) + max(0, L-4).
+ * Isolated Witch point budget. FactionAPI's vanilla leveling provider uses
+ * the default skill-tree tag, so Witch must NOT belong to that tag.
+ * Points: 0 at level 1, +1 each at levels 2-4, +2 each from level 5.
  */
 public final class WitchSkillPoints {
     private WitchSkillPoints() {}
@@ -29,8 +27,14 @@ public final class WitchSkillPoints {
     static {
         PROVIDERS.register("witch_leveling", () -> (player, tree) ->
                 tree.is(WITCH_TREE) && WitchFactions.WITCH.match(player.getFaction())
-                        ? Math.max(0, player.getLevel() - 4)
+                        ? pointBudget(player.getLevel())
                         : 0);
+    }
+
+    private static int pointBudget(int level) {
+        if (level <= 1) return 0;
+        if (level <= 4) return level - 1;
+        return 3 + (level - 4) * 2;
     }
 
     public static void register(IEventBus modBus) {
