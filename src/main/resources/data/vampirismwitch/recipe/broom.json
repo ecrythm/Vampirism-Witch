@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSH"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "H": "minecraft:hay_block"
+  },
+  "result": {
+    "id": "vampirismwitch:broom",
+    "count": 1
+  }
+}

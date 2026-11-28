@@ -39,3 +39,6 @@ Costs 1 skill point, unlocked after Potion Resistance. Activate through the Fact
 Replaced the Potion Buff icon with the original player-created Piskel artwork, preserving colors, transparent background and positioning. No gameplay changes.
 
 Potion Buff icon: original Piskel pixel art enlarged to 30×26 within a centered 32×32 transparent texture, without interpolation. No gameplay changes.
+
+## Broom development preview
+Adds a craftable broom and Broom Mastery skill (1 point). Item use requires Witch level 4 and the skill. Flight, custom model, mounting and dismount controls are not implemented in this preview.

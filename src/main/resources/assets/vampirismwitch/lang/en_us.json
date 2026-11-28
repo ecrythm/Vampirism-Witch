@@ -29,5 +29,9 @@
   "action.vampirismwitch.potion_buff": "Potion Buff",
   "action.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
   "skill.vampirismwitch.potion_buff": "Potion Buff",
-  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute"
+  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
+  "item.vampirismwitch.broom": "Witch's Broom",
+  "skill.vampirismwitch.broom_mastery": "Broom Mastery",
+  "skill.vampirismwitch.broom_mastery.desc": "Unlocks broom use at Witch level 4.",
+  "message.vampirismwitch.broom_locked": "I don't know how to use that..."
 }

@@ -47,6 +47,13 @@ public final class WitchSkills {
                         @Override public int getSkillPointCost() { return 1; }
                     });
 
+    public static final DeferredSkill<IWitchPlayer, ISkill<IWitchPlayer>> BROOM_MASTERY =
+            SKILLS.registerSkill("broom_mastery", properties ->
+                    new Skill<IWitchPlayer>(properties.cost(1).withDescription()
+                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)) {
+                        @Override public int getSkillPointCost() { return 1; }
+                    });
+
     public static void register(IEventBus modBus) {
         SKILLS.register(modBus);
     }

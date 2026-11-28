@@ -41,6 +41,7 @@ public class VampirismWitch {
 
     public static final DeferredItem<BlockItem> WITCH_CAULDRON_ITEM =
             ITEMS.registerItem("witch_cauldron", properties -> new WitchCauldronItem(WITCH_CAULDRON.get(), properties));
+    public static final DeferredItem<Item> BROOM = ITEMS.registerItem("broom", com.vampirismwitch.item.BroomItem::new, properties -> properties.stacksTo(1));
     public static final DeferredItem<Item> WITCH_HAT =
             ITEMS.registerSimpleItem("witch_hat", properties -> properties);
 
@@ -50,6 +51,7 @@ public class VampirismWitch {
                     .icon(() -> WITCH_HAT.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(WITCH_HAT.get());
+                        output.accept(BROOM.get());
                         output.accept(WITCH_CAULDRON_ITEM.get());
                     }).build());
 

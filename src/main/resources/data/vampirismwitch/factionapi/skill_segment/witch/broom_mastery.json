@@ -1,0 +1,9 @@
+{
+  "parents": [
+    "vampirismwitch:witch/cauldron_mastery"
+  ],
+  "skills": [
+    "vampirismwitch:broom_mastery"
+  ],
+  "tree": "vampirismwitch:witch/level"
+}
