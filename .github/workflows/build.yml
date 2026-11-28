@@ -50,3 +50,5 @@ jobs:
           name: Vampirism-Witch-0.5.11
           path: build/libs/vampirismwitch-0.5.11.jar
           if-no-files-found: error
+
+# Rebuild 0.5.11 requested by repository owner.
