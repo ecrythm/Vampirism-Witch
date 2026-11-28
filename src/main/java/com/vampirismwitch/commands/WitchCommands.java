@@ -56,19 +56,21 @@ public final class WitchCommands {
         var skills = WitchPlayer.get(player).getSkillHandler();
         boolean root = skills.isSkillEnabled(WitchSkills.CAULDRON_MASTERY);
         boolean resistance = skills.isSkillEnabled(WitchSkills.POTION_RESISTANCE);
+        boolean buff = skills.isSkillEnabled(WitchSkills.POTION_BUFF);
         var witchTree = skills.unlockedSkillTrees().stream()
                 .filter(tree -> tree.unwrapKey().map(key ->
                         key.identifier().toString().equals("vampirismwitch:witch/level")).orElse(false))
                 .findFirst();
         int available = witchTree.map(skills::getLeftSkillPoints).orElse(-1);
         source.sendSuccess(() -> Component.literal(
-                "Witch 0.5.7 | level=" + level + " | earned=" + total
+                "Witch 0.5.8 | level=" + level + " | earned=" + total
                 + " | Potion Resistance=" + (resistance ? "UNLOCKED (cost 1)" : "LOCKED")
                 + " | Becoming a Witch=" + (root ? "UNLOCKED (cost 0)" : "LOCKED")
                 + " | root runtime cost=" + WitchSkills.CAULDRON_MASTERY.value().getSkillPointCost()
                 + " | resistance runtime cost=" + WitchSkills.POTION_RESISTANCE.value().getSkillPointCost()
                 + " | FactionAPI available=" + available
-                + " | expected available=" + (total - (resistance ? 1 : 0))), false);
+                + " | Potion Buff=" + (buff ? "UNLOCKED (cost 1)" : "LOCKED")
+                + " | expected available=" + (total - (resistance ? 1 : 0) - (buff ? 1 : 0))), false);
         return 1;
     }
 
