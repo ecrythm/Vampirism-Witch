@@ -1,0 +1,9 @@
+{
+  "parents": [
+    "vampirismwitch:witch/potion_resistance"
+  ],
+  "skills": [
+    "vampirismwitch:potion_buff"
+  ],
+  "tree": "vampirismwitch:witch/level"
+}
