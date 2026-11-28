@@ -12,7 +12,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /**
  * Isolated Witch point budget. FactionAPI's vanilla leveling provider uses
  * the default skill-tree tag, so Witch must NOT belong to that tag.
- * Points: 0 at level 1, +1 each at levels 2-4, +2 each from level 5.
+ * Points: 0 at level 1, +1 each at levels 2-4, +3 at level 5, +2 each from level 6.
  */
 public final class WitchSkillPoints {
     private WitchSkillPoints() {}
@@ -34,7 +34,7 @@ public final class WitchSkillPoints {
     public static int pointBudget(int level) {
         if (level <= 1) return 0;
         if (level <= 4) return level - 1;
-        return 3 + (level - 4) * 2;
+        return 4 + (level - 4) * 2;
     }
 
     public static void register(IEventBus modBus) {
