@@ -24,24 +24,27 @@ jobs:
         run: gradle clean build --stacktrace
       - name: Verify compiled Witch classes
         run: |
-          jar tf build/libs/vampirismwitch-0.5.7.jar | grep 'WitchCauldronBlock.class'
-          jar tf build/libs/vampirismwitch-0.5.7.jar | grep 'WitchSkillPoints.class'
-          jar tf build/libs/vampirismwitch-0.5.7.jar | grep 'WitchPotionResistance.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep 'WitchCauldronBlock.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep 'WitchSkillPoints.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep 'WitchPotionResistance.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep -F 'PotionBuffAction.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep -F 'textures/actions/potion_buff.png'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep -F 'skill_segment/witch/potion_buff.json'
       - name: Verify independent skill point budget
         run: |
-          unzip -p build/libs/vampirismwitch-0.5.7.jar data/vampirismwitch/factionapi/skill_tree/witch/level.json | grep -F '"skill_point_tag": "vampirismwitch:witch"'
-          unzip -p build/libs/vampirismwitch-0.5.7.jar data/vampirismwitch/tags/factionapi/skill_tree/witch.json | grep -F 'vampirismwitch:witch/level'
-          if jar tf build/libs/vampirismwitch-0.5.7.jar | grep -q 'data/factionapi/tags/factionapi/skill_tree/type/level.json'; then
+          unzip -p build/libs/vampirismwitch-0.5.8.jar data/vampirismwitch/factionapi/skill_tree/witch/level.json | grep -F '"skill_point_tag": "vampirismwitch:witch"'
+          unzip -p build/libs/vampirismwitch-0.5.8.jar data/vampirismwitch/tags/factionapi/skill_tree/witch.json | grep -F 'vampirismwitch:witch/level'
+          if jar tf build/libs/vampirismwitch-0.5.8.jar | grep -q 'data/factionapi/tags/factionapi/skill_tree/type/level.json'; then
             echo "ERROR: Witch is still registered in the FactionAPI default leveling tag"
             exit 1
           fi
       - name: Check every Witch level 1 through 14
         run: |
           java checks/WitchPointScheduleCheck.java
-          jar tf build/libs/vampirismwitch-0.5.7.jar | grep -F 'WitchCommands.class'
+          jar tf build/libs/vampirismwitch-0.5.8.jar | grep -F 'WitchCommands.class'
       - name: Upload test JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Vampirism-Witch-0.5.7
-          path: build/libs/vampirismwitch-0.5.7.jar
+          name: Vampirism-Witch-0.5.8
+          path: build/libs/vampirismwitch-0.5.8.jar
           if-no-files-found: error
