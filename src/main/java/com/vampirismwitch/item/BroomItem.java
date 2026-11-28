@@ -27,6 +27,9 @@ public final class BroomItem extends Item {
             if (!level.isClientSide()) player.displayClientMessage(Component.translatable("message.vampirismwitch.broom_locked"), true);
             return InteractionResult.FAIL;
         }
-        return InteractionResult.PASS;
+        if (!level.isClientSide() && player instanceof net.minecraft.server.level.ServerPlayer server) {
+            com.vampirismwitch.behavior.BroomFlight.toggle(server);
+        }
+        return InteractionResult.SUCCESS;
     }
 }
