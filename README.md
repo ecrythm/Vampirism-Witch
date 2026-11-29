@@ -1,4 +1,4 @@
-# Vampirism: Witch 0.6.3
+# Vampirism: Witch 0.6.4
 
 Minecraft 26.1.2 / NeoForge / FactionAPI beta.2.
 
@@ -25,7 +25,7 @@ The Witch point provider reads the current faction level directly. The free Beco
 
 ## Testing and installation
 
-Download the artifact **Vampirism-Witch-0.6.3** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
+Download the artifact **Vampirism-Witch-0.6.4** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
 
 On a fresh Witch at level 2, the expected available balance is 1 before purchasing Potion Resistance and 0 afterward. `/witchpoints` reports the installed version, level, earned budget, actual runtime skill costs, saved unlock state, and FactionAPI balance. Existing purchased skills are preserved. At level 14 the expected budget is 23, 22 after Potion Resistance, or 21 after both paid skills.
 
@@ -69,3 +69,8 @@ Potion Buff icon: original Piskel pixel art enlarged to 30×26 within a centered
 - Cancel fall damage while mounted, reset fall distance each tick.
 - Broom Mastery follows Potion Buff in a single skill chain; level 4 still required.
 - Potion Buff cooldown: 120 seconds.
+
+## 0.6.4
+- Smooth shortest-path yaw turns and client interpolation of network position/rotation.
+- Stop empty brooms immediately, and allow collision only for entities approaching the top surface; no invisible side wall.
+- In-game validation of standing and multiplayer movement is pending.

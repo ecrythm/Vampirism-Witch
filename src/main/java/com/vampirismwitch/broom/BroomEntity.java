@@ -8,6 +8,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.InterpolationHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -34,6 +35,7 @@ public class BroomEntity extends Entity {
     /** Controls older than this many ticks are ignored (client stopped sending). */
     private static final int INPUT_TIMEOUT_TICKS = 6;
 
+    private final InterpolationHandler interpolation = new InterpolationHandler(this, 2);
     private float forward;
     private float strafe;
     private boolean ascend;
@@ -87,14 +89,23 @@ public class BroomEntity extends Entity {
     }
 
     @Override
+    public InterpolationHandler getInterpolation() {
+        return this.interpolation;
+    }
+
+    @Override
     public void tick() {
         super.tick();
         this.resetFallDistance();
         if (this.getFirstPassenger() instanceof Player passenger) passenger.resetFallDistance();
-        if (this.level().isClientSide()) return;
+        if (this.level().isClientSide()) {
+            this.interpolation.interpolate();
+            return;
+        }
 
         if (this.getFirstPassenger() instanceof Player rider) {
-            this.setYRot(rider.getYRot());
+            float difference = Mth.wrapDegrees(rider.getYRot() - this.getYRot());
+            this.setYRot(this.getYRot() + Mth.clamp(difference * 0.35F, -18.0F, 18.0F));
             this.setXRot(0.0F);
             // Vanilla dismounts a rider that sneaks. Left shift must only fly down,
             // so the sneak flag is cleared before the rider's own tick checks it.
@@ -106,10 +117,8 @@ public class BroomEntity extends Entity {
             this.fly(rider);
         } else {
             this.clearControls();
-            // Empty broom: coast to a stop and hover.
-            Vec3 motion = this.getDeltaMovement().scale(0.6);
-            this.setDeltaMovement(motion);
-            if (motion.lengthSqr() > 1.0E-6) this.move(MoverType.SELF, motion);
+            // A stationary platform must not drift underneath standing players.
+            this.setDeltaMovement(Vec3.ZERO);
         }
     }
 
@@ -148,7 +157,8 @@ public class BroomEntity extends Entity {
 
     @Override
     public boolean canBeCollidedWith(Entity other) {
-        return !this.isRemoved() && (other == null || !this.isPassengerOfSameVehicle(other));
+        return !this.isRemoved() && (other == null || (!this.isPassengerOfSameVehicle(other)
+                && other.getBoundingBox().minY >= this.getBoundingBox().maxY - 0.12));
     }
 
     @Override
