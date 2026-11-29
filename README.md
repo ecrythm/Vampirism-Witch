@@ -42,3 +42,5 @@ Two sticks and one hay bale placed in a horizontal row.
 - Vampirism / FactionAPI: Beta 2
 
 All previous Witch faction features are included.
+
+You can download the new version of the mod by going to tags , v0.6.1 , there will be placed the zip file with the mod in it.
