@@ -1,4 +1,4 @@
-# Vampirism: Witch 0.6.4
+# Vampirism: Witch 0.6.5
 
 Minecraft 26.1.2 / NeoForge / FactionAPI beta.2.
 
@@ -25,7 +25,7 @@ The Witch point provider reads the current faction level directly. The free Beco
 
 ## Testing and installation
 
-Download the artifact **Vampirism-Witch-0.6.4** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
+Download the artifact **Vampirism-Witch-0.6.5** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
 
 On a fresh Witch at level 2, the expected available balance is 1 before purchasing Potion Resistance and 0 afterward. `/witchpoints` reports the installed version, level, earned budget, actual runtime skill costs, saved unlock state, and FactionAPI balance. Existing purchased skills are preserved. At level 14 the expected budget is 23, 22 after Potion Resistance, or 21 after both paid skills.
 
@@ -40,7 +40,7 @@ Skill **Broom Mastery** (1 point, unlocked after Potion Buff) plus **witch level
 - Fly: WASD to move, jump to go up, **left shift to go down**.
 - **Right Shift** (rebindable: "Dismount Broom") gets off. Left shift never dismounts.
 - **Shift + right click** the placed broom to pick it back up.
-- Speed: `BroomEntity.SPEED` (0.62 blocks/tick). Tune it to be slightly faster than the Vampirism bat form.
+- Speed: `BroomEntity.SPEED` (0.70 blocks/tick). Tune it to be slightly faster than the Vampirism bat form.
 
 ## Potion Buff
 
@@ -74,3 +74,6 @@ Potion Buff icon: original Piskel pixel art enlarged to 30×26 within a centered
 - Smooth shortest-path yaw turns and client interpolation of network position/rotation.
 - Stop empty brooms immediately, and allow collision only for entities approaching the top surface; no invisible side wall.
 - In-game validation of standing and multiplayer movement is pending.
+
+## 0.6.5
+- Increased broom flight speed from 0.62 to 0.70 blocks per tick (about 13% faster). Existing controls, smoothing and collision behavior are unchanged.

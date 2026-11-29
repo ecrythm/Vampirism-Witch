@@ -84,6 +84,6 @@ public class VampirismWitch {
         WitchSkillPoints.register(modBus);
         modBus.addListener(PlayerEventHandlerEvent.class,
                 event -> event.addAttachmentListener(WitchAttachments.WITCH_PLAYER));
-        LOGGER.info("Vampirism: Witch 0.6.4 initialized");
+        LOGGER.info("Vampirism: Witch 0.6.5 initialized");
     }
 }

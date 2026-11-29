@@ -23,11 +23,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public class BroomEntity extends Entity {
     /**
-     * Top horizontal speed in blocks per tick (0.62 = about 12.4 blocks/s).
+     * Top horizontal speed in blocks per tick (0.70 = about 14.0 blocks/s).
      * Vanilla creative flight is about 10.9 blocks/s. Tune this to be "a bit faster than
      * the Vampirism bat form" once the bat's real speed is known.
      */
-    public static final double SPEED = 0.62;
+    public static final double SPEED = 0.70;
     /** Vertical speed relative to {@link #SPEED}. */
     private static final double VERTICAL_FACTOR = 0.75;
     private static final double ACCELERATION = 0.22;
