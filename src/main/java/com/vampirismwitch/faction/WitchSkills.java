@@ -47,6 +47,14 @@ public final class WitchSkills {
                         @Override public int getSkillPointCost() { return 1; }
                     });
 
+    // Unlocks the witch's broom. The broom itself also needs witch level 4 (see BroomRules).
+    public static final DeferredSkill<IWitchPlayer, ISkill<IWitchPlayer>> BROOM_MASTERY =
+            SKILLS.registerSkill("broom_mastery", properties ->
+                    new Skill<IWitchPlayer>(properties.cost(1).withDescription()
+                            .tree(LEVEL_TREE).factions(ONLY_WITCHES)) {
+                        @Override public int getSkillPointCost() { return 1; }
+                    });
+
     public static void register(IEventBus modBus) {
         SKILLS.register(modBus);
     }

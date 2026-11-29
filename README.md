@@ -1,46 +1,65 @@
-# Vampirism: Witch 0.6.1
+# Vampirism: Witch 0.6.2
 
 Minecraft 26.1.2 / NeoForge / FactionAPI beta.2.
 
-# Vampirism: Witch 0.6.1 — Broom Update
+## Skill points
 
-The first major transportation update introduces magical flying brooms for the Witch faction!
+The Witch point provider reads the current faction level directly. The free Becoming a Witch root explicitly returns a runtime cost of zero; Potion Resistance explicitly costs one point. No extra points are granted to compensate for purchases. The level 5 reward is restored to +2.
 
-## New Features
+| Level | Gain | Total before purchases |
+|---|---:|---:|
+| 1 | 0 | 0 |
+| 2 | 1 | 1 |
+| 3 | 1 | 2 |
+| 4 | 1 | 3 |
+| 5 | 2 | 5 |
+| 6 | 2 | 7 |
+| 7 | 2 | 9 |
+| 8 | 2 | 11 |
+| 9 | 2 | 13 |
+| 10 | 2 | 15 |
+| 11 | 2 | 17 |
+| 12 | 2 | 19 |
+| 13 | 2 | 21 |
+| 14 | 2 | 23 |
 
-- **Flying Broom** — a new craftable magical vehicle.
-- **Broom Mastery** — a new skill requiring Witch level 4 and 1 skill point.
-- Custom 3D broom model with a wooden handle, red binding and straw textures.
-- Smooth acceleration, deceleration and hovering.
-- Multiplayer flight synchronization.
+## Testing and installation
 
-## Flight Controls
+Download the artifact **Vampirism-Witch-0.6.2** from [GitHub Actions](https://github.com/ecrythm/Vampirism-Witch/actions) after a successful build. Remove older Witch JARs from client and server mods folders.
 
-- **WASD** — movement.
-- **Space** — ascend.
-- **Left Shift** — descend.
-- **Right Shift** — dismount.
-- **Right Click** — mount the broom.
-- **Shift + Right Click** — pick up the broom.
+On a fresh Witch at level 2, the expected available balance is 1 before purchasing Potion Resistance and 0 afterward. `/witchpoints` reports the installed version, level, earned budget, actual runtime skill costs, saved unlock state, and FactionAPI balance. Existing purchased skills are preserved. At level 14 the expected budget is 23, 22 after Potion Resistance, or 21 after both paid skills.
 
-## Crafting Recipe
+The automated progression check validates the budget; an in-game test is still needed to establish whether the reported level-2 issue is resolved.
 
-Two sticks and one hay bale placed in a horizontal row.
+## Witch's Broom
 
-## Fixes and Improvements
+Skill **Broom Mastery** (1 point, unlocked after Potion Buff) plus **witch level 4** are required. Without either, using the broom shows "I don't know how to use that...".
 
-- Improved skill unlock requirements.
-- Improved movement packet handling.
-- Added placement collision checks.
-- Prevented multiple players from mounting the same broom.
-- Fixed renderer compilation compatibility.
+- Craft: 2 sticks and 1 hay block in one horizontal row.
+- Right click a block to place it. Right click the placed broom to sit on it.
+- Fly: WASD to move, jump to go up, **left shift to go down**.
+- **Right Shift** (rebindable: "Dismount Broom") gets off. Left shift never dismounts.
+- **Shift + right click** the placed broom to pick it back up.
+- Speed: `BroomEntity.SPEED` (0.62 blocks/tick). Tune it to be slightly faster than the Vampirism bat form.
 
-## Compatibility
+## Potion Buff
 
-- Minecraft: 26.1.2
-- Mod Loader: NeoForge
-- Vampirism / FactionAPI: Beta 2 or higher
+Costs 1 skill point, unlocked after Potion Resistance. Activate through the FactionAPI action menu. Grants one of 11 equally likely effect/level combinations for 60 seconds. Cooldown: 120 seconds from activation. Strength, Speed, Regeneration and Resistance I–II; Absorption I–III. Existing point progression is unchanged.
 
-All previous Witch faction features are included.
+### 0.6.2
+Added the Witch's Broom: new item, placeable rideable entity with flight, Broom Mastery skill, level 4 requirement, Right Shift dismount, Shift + right click pickup, recipe and 3D model.
 
-You can download the new version of the mod by going to tags , v0.6.1 , there will be placed the zip file with the mod in it.
+### 0.5.10
+Replaced the Potion Buff icon with the original player-created Piskel artwork, preserving colors, transparent background and positioning. No gameplay changes.
+
+Potion Buff icon: original Piskel pixel art enlarged to 30×26 within a centered 32×32 transparent texture, without interpolation. No gameplay changes.
+
+## 0.6.2 source update
+
+- Level 4 required to purchase Broom Mastery, not just to use the broom.
+- Reject obstructed placements and consume the item only after successful spawning.
+- Clear stale controls on dismount and empty vehicles; ignore non-finite inputs.
+- Only the actual rider can control the broom. Prevent a second rider and stale dismount key presses.
+- Preserve the original OBJ, textures and recipe.
+- Speed remains 0.62 blocks/tick pending actual bat-form comparison.
+- Full Java 25/NeoForge compilation and in-game controls still need verification.

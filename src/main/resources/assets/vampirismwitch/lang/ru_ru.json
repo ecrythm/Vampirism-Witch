@@ -29,5 +29,12 @@
   "action.vampirismwitch.potion_buff": "Potion Buff",
   "action.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
   "skill.vampirismwitch.potion_buff": "Potion Buff",
-  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute"
+  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
+  "item.vampirismwitch.witch_broom": "Ведьмовская метла",
+  "entity.vampirismwitch.broom": "Ведьмовская метла",
+  "skill.vampirismwitch.broom_mastery": "Broom Mastery",
+  "skill.vampirismwitch.broom_mastery.desc": "Позволяет ставить, оседлать и использовать ведьмину метлу.",
+  "message.vampirismwitch.broom_unknown": "Я не знаю, как этим пользоваться...",
+  "tooltip.vampirismwitch.broom_required_level": "Необходимый уровень: 4",
+  "key.vampirismwitch.broom_dismount": "Слезть с метлы"
 }

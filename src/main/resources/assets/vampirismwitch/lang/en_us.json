@@ -29,5 +29,12 @@
   "action.vampirismwitch.potion_buff": "Potion Buff",
   "action.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
   "skill.vampirismwitch.potion_buff": "Potion Buff",
-  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute"
+  "skill.vampirismwitch.potion_buff.desc": "Gives a random positive effect for 1 minute",
+  "item.vampirismwitch.witch_broom": "Witch's Broom",
+  "entity.vampirismwitch.broom": "Witch's Broom",
+  "skill.vampirismwitch.broom_mastery": "Broom Mastery",
+  "skill.vampirismwitch.broom_mastery.desc": "Lets you place, ride and fly the witch's broom.",
+  "message.vampirismwitch.broom_unknown": "I don't know how to use that...",
+  "tooltip.vampirismwitch.broom_required_level": "Required Level: 4",
+  "key.vampirismwitch.broom_dismount": "Dismount Broom"
 }

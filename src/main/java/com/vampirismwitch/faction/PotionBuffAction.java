@@ -12,7 +12,7 @@ import net.minecraft.world.effect.MobEffects;
 
 public final class PotionBuffAction extends DefaultAction<IWitchPlayer> {
     public static final int DURATION = 1200;
-    public static final int COOLDOWN = 3600;
+    public static final int COOLDOWN = 2400;
     private static final TagKey<IFaction<?>> WITCHES = TagKey.create(
             FactionRegistries.Keys.FACTION, Identifier.fromNamespaceAndPath(VampirismWitch.MOD_ID, "is_witch"));
 
