@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "vampirismwitch:witch_hat"
+    },
+    "title": {
+      "translate": "advancement.vampirismwitch.tab"
+    },
+    "description": {
+      "translate": "advancement.vampirismwitch.tab.desc"
+    },
+    "background": "minecraft:block/purple_concrete",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "init": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "init"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

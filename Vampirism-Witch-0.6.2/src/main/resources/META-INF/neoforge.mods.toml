@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="vampirismwitch"
+version="0.6.2"
+displayName="Vampirism: Witch"
+authors="Vampirism: Witch"
+description='''Witch faction, special cauldron, first skill and peaceful monster targeting.'''
+[[dependencies.vampirismwitch]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2.71,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.vampirismwitch]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2,26.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.vampirismwitch]]
+modId="factionapi"
+type="required"
+versionRange="[1.0.0-beta.2,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.vampirismwitch]]
+modId="vampirism"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

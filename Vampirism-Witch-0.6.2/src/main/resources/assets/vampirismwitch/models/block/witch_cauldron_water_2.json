@@ -1,0 +1,30 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/water_still",
+    "surface": {
+      "sprite": "minecraft:block/water_still",
+      "force_translucent": true
+    }
+  },
+  "elements": [
+    {
+      "from": [
+        2.1,
+        11.3,
+        2.1
+      ],
+      "to": [
+        13.9,
+        11.325000000000001,
+        13.9
+      ],
+      "faces": {
+        "up": {
+          "texture": "#surface",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "minecraft:block/campfire_off"
+      }
+    },
+    {
+      "apply": {
+        "model": "vampirismwitch:block/witch_cauldron_base"
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "vampirismwitch:block/witch_cauldron_flame"
+      }
+    },
+    {
+      "when": {
+        "water": "1"
+      },
+      "apply": {
+        "model": "vampirismwitch:block/witch_cauldron_water_1"
+      }
+    },
+    {
+      "when": {
+        "water": "2"
+      },
+      "apply": {
+        "model": "vampirismwitch:block/witch_cauldron_water_2"
+      }
+    },
+    {
+      "when": {
+        "water": "3"
+      },
+      "apply": {
+        "model": "vampirismwitch:block/witch_cauldron_water_3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "minecraft:block/campfire_fire",
+    "fire": "minecraft:block/campfire_fire"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        2.5,
+        7.5
+      ],
+      "to": [
+        11.5,
+        7,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fire"
+        },
+        "south": {
+          "texture": "#fire"
+        },
+        "up": {
+          "texture": "#fire"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        2.5,
+        4.5
+      ],
+      "to": [
+        8.5,
+        7,
+        11.5
+      ],
+      "faces": {
+        "west": {
+          "texture": "#fire"
+        },
+        "east": {
+          "texture": "#fire"
+        },
+        "up": {
+          "texture": "#fire"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "loader": "neoforge:obj",
+  "model": "vampirismwitch:models/item/witch_broom.obj",
+  "flip_v": true,
+  "textures": {
+    "broom": "vampirismwitch:item/witch_broom_palette",
+    "particle": "vampirismwitch:item/witch_broom"
+  }
+}
