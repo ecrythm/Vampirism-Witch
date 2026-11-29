@@ -89,6 +89,8 @@ public class BroomEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
+        this.resetFallDistance();
+        if (this.getFirstPassenger() instanceof Player passenger) passenger.resetFallDistance();
         if (this.level().isClientSide()) return;
 
         if (this.getFirstPassenger() instanceof Player rider) {
@@ -145,13 +147,13 @@ public class BroomEntity extends Entity {
     }
 
     @Override
-    public boolean canBeCollidedWith() {
-        return !this.isRemoved();
+    public boolean canBeCollidedWith(Entity other) {
+        return !this.isRemoved() && (other == null || !this.isPassengerOfSameVehicle(other));
     }
 
     @Override
     public boolean isPushable() {
-        return true;
+        return false;
     }
 
     @Override
