@@ -39,7 +39,7 @@ Two sticks and one hay bale placed in a horizontal row.
 
 - Minecraft: 26.1.2
 - Mod Loader: NeoForge
-- Vampirism / FactionAPI: Beta 2
+- Vampirism / FactionAPI: Beta 2 or higher
 
 All previous Witch faction features are included.
 
